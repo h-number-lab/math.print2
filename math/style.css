@@ -1,0 +1,227 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 24px;
+}
+
+/* 画面上部の操作パネル（印刷時は非表示） */
+.control-panel {
+  max-width: 210mm;
+  margin: 0 auto 20px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.control-group label {
+  font-weight: bold;
+  color: #475569;
+}
+
+select, input[type="text"], input[type="number"] {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  font-size: 13px;
+}
+
+.btn-area {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-generate {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-generate:hover {
+  background: #1d4ed8;
+}
+
+.btn-print {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.btn-print:hover {
+  background: #115e59;
+}
+
+.offline-notice {
+  max-width: 210mm;
+  margin: 0 auto 12px;
+  padding: 10px 14px;
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 6px;
+  font-size: 13px;
+  display: none;
+}
+
+/* A4プリント用紙レイアウト */
+.sheet {
+  width: 210mm;
+  min-height: 280mm;
+  margin: 0 auto 24px;
+  padding: 16mm 18mm;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+
+.sheet-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.sheet-subtitle {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.student-info {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.info-box {
+  border-bottom: 1px solid #334155;
+  padding: 0 4px 2px;
+  min-width: 110px;
+}
+
+.score-box {
+  border: 1px solid #334155;
+  padding: 4px 12px;
+  min-width: 80px;
+  text-align: right;
+}
+
+.instruction {
+  font-size: 14px;
+  margin-bottom: 16px;
+  font-weight: bold;
+}
+
+/* 問題グリッド（2列・計算スペース確保） */
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 10px;
+}
+
+.problem-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 36mm;
+  padding-top: 4px;
+  font-size: 16px;
+  break-inside: avoid;
+}
+
+.problem-num {
+  font-weight: bold;
+  min-width: 28px;
+}
+
+/* 解答グリッド（省スペース） */
+.answer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 12px;
+}
+
+.answer-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #cbd5e1;
+  font-size: 15px;
+}
+
+.hidden-sheet {
+  display: none;
+}
+
+/* 印刷専用ルール（@media print） */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .control-panel,
+  .offline-notice {
+    display: none !important;
+  }
+
+  .sheet {
+    width: 210mm;
+    min-height: auto;
+    margin: 0;
+    padding: 15mm 16mm;
+    box-shadow: none;
+  }
+
+  .answer-sheet {
+    page-break-before: always;
+    break-before: page;
+  }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数学小テスト自動生成ツール</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 操作パネル -->
+  <div class="control-panel">
+    <div class="control-group">
+      <label for="topicSelect">単元</label>
+      <select id="topicSelect"></select>
+    </div>
+
+    <div class="control-group">
+      <label for="countSelect">問題数</label>
+      <select id="countSelect">
+        <option value="6">6問（余白広め）</option>
+        <option value="10" selected>10問（標準）</option>
+        <option value="12">12問（多め）</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="titleInput">プリントタイトル</label>
+      <input type="text" id="titleInput" value="数学 計算小テスト">
+    </div>
+
+    <div class="checkbox-group">
+      <input type="checkbox" id="showAnswerCheck" checked>
+      <label for="showAnswerCheck">解答ページを表示・印刷</label>
+    </div>
+
+    <div class="btn-area">
+      <button class="btn-generate" id="generateBtn">問題を再生成</button>
+      <button class="btn-print" id="printBtn">A4印刷 / PDF保存</button>
+    </div>
+  </div>
+
+  <div class="offline-notice" id="offlineNotice">
+    ※数式ライブラリ（KaTeX）を読み込めませんでした。インターネット接続を確認して再読み込みしてください。
+  </div>
+
+  <!-- 1ページ目：問題シート -->
+  <section class="sheet problem-sheet">
+    <div class="sheet-header">
+      <div>
+        <div class="sheet-title" id="problemTitleDisplay">数学 計算小テスト</div>
+        <div class="sheet-subtitle" id="problemTopicDisplay"></div>
+      </div>
+      <div class="student-info">
+        <div class="info-box">氏名：</div>
+        <div class="score-box">/ <span id="maxScore">10</span></div>
+      </div>
+    </div>
+    <p class="instruction" id="instructionText"></p>
+    <div class="problem-grid" id="problemGrid"></div>
+  </section>
+
+  <!-- 2ページ目：解答シート -->
+  <section class="sheet answer-sheet" id="answerSheet">
+    <div class="sheet-header">
+      <div>
+        <div class="sheet-title" id="answerTitleDisplay">数学 計算小テスト【解答】</div>
+        <div class="sheet-subtitle" id="answerTopicDisplay"></div>
+      </div>
+    </div>
+    <div class="answer-grid" id="answerGrid"></div>
+  </section>
+
+  <!-- 1. 共通エンジン（TOPIC_META と描画処理） -->
+  <script src="app.js"></script>
+
+  <!-- 2. 単元別モジュール（ここに追加していく） -->
+  <script src="topics/derivative.js"></script>
+
+  <!-- 3. 全単元ファイル読み込み後に画面を初期化 -->
+  <script src="init.js"></script>
+</body>
+</html>
